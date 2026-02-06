@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+        public function up()
+        {
+            Schema::create('carts', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('user_id')->nullable(); // jika ada user login
+                $table->string('session_id')->nullable(); // untuk guest user
+                $table->unsignedBigInteger('menu_id');
+                $table->string('nama_menu');
+                $table->integer('harga');
+                $table->integer('quantity');
+                $table->integer('subtotal');
+                $table->string('gambar')->nullable();
+                $table->timestamps();
+    
+                $table->foreign('menu_id')->references('id')->on('menus')->onDelete('cascade');
+            });
+        }
+    /**
+     * Reverse the migrations.
+     */
+    public function down()
+    {
+        Schema::dropIfExists('carts');
+    }
+};
